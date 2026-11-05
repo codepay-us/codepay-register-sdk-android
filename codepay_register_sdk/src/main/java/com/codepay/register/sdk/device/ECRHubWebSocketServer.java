@@ -24,7 +24,7 @@ public class ECRHubWebSocketServer extends WebSocketServer {
         String remote = conn.getRemoteSocketAddress() != null && conn.getRemoteSocketAddress().getAddress() != null
                 ? conn.getRemoteSocketAddress().getAddress().getHostAddress()
                 : "unknown";
-        Log.d(TAG, "new connection from " + remote);
+        Log.i(TAG, "new connection from " + remote);
     }
 
     @Override
@@ -32,12 +32,12 @@ public class ECRHubWebSocketServer extends WebSocketServer {
         // A single pairing connection was closed. This is NOT a server shutdown:
         // forwarding this used to make the discovery service drop its server state
         // every time a terminal closed its websocket.
-        Log.d(TAG, "connection closed: code=" + code + ", reason=" + reason + ", remote=" + remote);
+        Log.i(TAG, "connection closed: code=" + code + ", reason=" + reason + ", remote=" + remote);
     }
 
     @Override
     public void onMessage(WebSocket conn, String message) {
-        Log.d(TAG, "received message: " + message);
+        Log.i(TAG, "received message: " + message);
         onServerCallback.onMessageReceived(conn, message);
     }
 
@@ -58,7 +58,7 @@ public class ECRHubWebSocketServer extends WebSocketServer {
             // connection level error: the server itself keeps running. Previously every
             // such error was forwarded and made the server rebind to a different port,
             // which invalidated the port published via mDNS.
-            Log.w(TAG, "connection error: " + msg);
+            Log.e(TAG, "connection error: " + msg);
             conn.close();
         }
     }
