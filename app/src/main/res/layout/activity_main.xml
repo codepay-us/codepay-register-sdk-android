@@ -109,6 +109,16 @@
             android:gravity="center"
             android:padding="10dp"
             android:text="CashBack" />
+        <TextView
+            android:id="@+id/tv_btn_ebtquery"
+            android:layout_width="390dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:background="#FFFFFF"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Ebt Query" />
 
         <TextView
             android:id="@+id/tv_btn_query"
@@ -120,6 +130,7 @@
             android:gravity="center"
             android:padding="10dp"
             android:text="Query" />
+
 
         <TextView
             android:id="@+id/tv_btn_close"

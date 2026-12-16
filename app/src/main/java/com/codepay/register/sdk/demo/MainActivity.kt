@@ -53,6 +53,7 @@ class MainActivity : Activity(), ECRHubConnectListener, OnClickListener, ECRHubP
         tv_btn_disconnect.setOnClickListener(this)
         tv_btn_unpair.setOnClickListener(this)
         tv_btn_sale.setOnClickListener(this)
+        tv_btn_ebtquery.setOnClickListener(this)
         tv_btn_refund.setOnClickListener(this)
         tv_btn_auth.setOnClickListener(this)
         tv_btn_complete.setOnClickListener(this)
@@ -255,6 +256,16 @@ class MainActivity : Activity(), ECRHubConnectListener, OnClickListener, ECRHubP
                 mPairServer?.stop()
                 mClient.disConnect()
                 finish()
+            }
+            R.id.tv_btn_ebtquery -> {
+                if (!isConnected) {
+                    runOnUiThread {
+                        Toast.makeText(this, "Server is not connect", Toast.LENGTH_LONG).show()
+                    }
+                    return
+                }
+                BalanceQueryActivity.mClient = mClient
+                startActivity(Intent(applicationContext, BalanceQueryActivity::class.java))
             }
 
             R.id.tv_btn_sale -> {

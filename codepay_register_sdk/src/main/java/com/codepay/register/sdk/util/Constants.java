@@ -94,6 +94,16 @@ public class Constants {
     public static final String TRANS_TYPE_CASH_BACK = "11";
 
     /**
+     * ebt balance inquiry topic
+     */
+    public static final String EBT_BALANCE_INQUIRY_TOPIC = "ecrhub.pay.ebt.balance.inquiry";
+
+    /**
+     * trans type ebt balance inquiry
+     */
+    public static final String TRANS_TYPE_EBT_BALANCE_INQUIRY = "27";
+
+    /**
      * trans type batch close
      */
     public static final String TRANS_TYPE_BATCH_CLOSE = "12";

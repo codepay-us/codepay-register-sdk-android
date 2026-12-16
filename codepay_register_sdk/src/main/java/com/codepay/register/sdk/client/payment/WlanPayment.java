@@ -2,6 +2,7 @@ package com.codepay.register.sdk.client.payment;
 
 import static com.codepay.register.sdk.util.Constants.BATCH_CLOSE_TOPIC;
 import static com.codepay.register.sdk.util.Constants.CLOSE_TOPIC;
+import static com.codepay.register.sdk.util.Constants.EBT_BALANCE_INQUIRY_TOPIC;
 import static com.codepay.register.sdk.util.Constants.INIT_TOPIC;
 import static com.codepay.register.sdk.util.Constants.PAYMENT_TOPIC;
 import static com.codepay.register.sdk.util.Constants.QUERY_TOPIC;
@@ -329,6 +330,38 @@ public class WlanPayment extends Payment {
         data.setTopic(params.getTopic());
         data.getBiz_data().setMerchant_order_no(params.merchant_order_no);
         data.getBiz_data().setTip_adjustment_amount(params.getTip_adjustment_amount());
+        data.setApp_id(params.app_id);
+        currentMessageData = data;
+        if (null != webSocketClient && webSocketClient.isOpen()) {
+            webSocketClient.send(JSON.toJSON(data).toString());
+        }
+    }
+
+    @Override
+    public void ebtBalanceInquiry(PaymentRequestParams params, ECRHubResponseCallBack callBack) {
+        addCallBack(Constants.TRANS_TYPE_EBT_BALANCE_INQUIRY, callBack);
+        if (null == params.getTopic()) {
+            params.setTopic(EBT_BALANCE_INQUIRY_TOPIC);
+        }
+        params.setTrans_type(Constants.TRANS_TYPE_EBT_BALANCE_INQUIRY);
+        ECRHubMessageData data = new ECRHubMessageData();
+        //EBT余额查询不需要 merchant_order_no
+        data.getBiz_data().setMerchant_order_no("123456789");
+        data.getBiz_data().setTrans_type(params.trans_type);
+        if (null != params.getCard_brand()) {
+            data.getBiz_data().setCard_brand(params.card_brand);
+        }
+        if (null != params.getCard_type()) {
+            data.getBiz_data().setCard_type(params.card_type);
+        }
+        if (null != params.getCashier()) {
+            data.getBiz_data().setCashier(params.cashier);
+        }
+        if (null != params.getConfirm_on_terminal()) {
+            data.getBiz_data().setConfirm_on_terminal(false);
+        }
+        data.setRequest_id("111111");
+        data.setTopic(params.getTopic());
         data.setApp_id(params.app_id);
         currentMessageData = data;
         if (null != webSocketClient && webSocketClient.isOpen()) {
