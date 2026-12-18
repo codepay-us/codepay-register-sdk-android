@@ -2,14 +2,14 @@ package com.codepay.register.sdk.demo
 
 import android.app.Activity
 import android.os.Bundle
+import android.widget.RadioButton
 import android.widget.Toast
 import com.alibaba.fastjson.JSON
 import com.codepay.register.sdk.client.ECRHubClient
 import com.codepay.register.sdk.client.payment.PaymentRequestParams
 import com.codepay.register.sdk.client.payment.PaymentResponseParams
 import com.codepay.register.sdk.listener.ECRHubResponseCallBack
-import kotlinx.android.synthetic.main.activity_balance_query.edit_input_card_brand
-import kotlinx.android.synthetic.main.activity_balance_query.edit_input_card_type
+import kotlinx.android.synthetic.main.activity_balance_query.radio_group_card_brand
 import kotlinx.android.synthetic.main.activity_balance_query.tv_btn_1
 import kotlinx.android.synthetic.main.activity_balance_query.tv_btn_2
 import kotlinx.android.synthetic.main.activity_balance_query.tv_btn_3
@@ -28,21 +28,15 @@ class BalanceQueryActivity : Activity() {
         }
         // EBT 余额查询（Balance Inquiry，trans_type = 27，topic = ecrhub.pay.ebt.balance.inquiry）
         tv_btn_1.setOnClickListener {
-            val cardType = edit_input_card_type.text.toString().trim()
-            val cardBrand = edit_input_card_brand.text.toString().trim()
-            if (cardType.isEmpty()) {
-                Toast.makeText(this, "Please input card type", Toast.LENGTH_LONG).show()
+            val selectedCardBrandId = radio_group_card_brand.checkedRadioButtonId
+            if (selectedCardBrandId == -1) {
+                Toast.makeText(this, "Please select EBT account type", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
-            if (cardBrand.isEmpty()) {
-                Toast.makeText(this, "Please input EBT account type: EBTFood / EBTCash", Toast.LENGTH_LONG)
-                    .show()
-                return@setOnClickListener
-            }
+            val cardBrand = findViewById<RadioButton>(selectedCardBrandId).text.toString().trim()
             val params = PaymentRequestParams()
             params.app_id = "wz2b6cef2f18008ee7"
-            params.card_type = cardType
-            params.card_brand = "EBTFood"
+            params.card_brand = cardBrand
             runOnUiThread {
                 tv_btn_3.text = "Send EBT Balance Inquiry data --> " + params.toJSON().toString()
             }

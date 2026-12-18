@@ -6,17 +6,31 @@
     android:background="#FFFFFF"
     android:padding="20dp">
 
-    <EditText
-        android:id="@+id/edit_input_card_type"
+    <RadioGroup
+        android:id="@+id/radio_group_card_brand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Please input card type" />
+        android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/edit_input_card_brand"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="EBT account type: EBTFood / EBTCash" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EBT account type:"
+            android:textColor="#000000" />
+
+        <RadioButton
+            android:id="@+id/rb_card_brand_food"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="EBTFood" />
+
+        <RadioButton
+            android:id="@+id/rb_card_brand_cash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EBTCash" />
+    </RadioGroup>
 
     <TextView
         android:id="@+id/tv_btn_1"

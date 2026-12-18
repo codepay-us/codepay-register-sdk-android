@@ -365,6 +365,8 @@ public class ECRHubMessageData {
 
         private String tip_adjustment_amount;
 
+        private String surcharge_amount;
+
         public String getCard_brand() {
             return card_brand;
         }
@@ -373,6 +375,13 @@ public class ECRHubMessageData {
             this.card_brand = card_brand;
         }
 
+        public String getSurcharge_amount() {
+            return surcharge_amount;
+        }
+
+        public void setSurcharge_amount(String surcharge_amount) {
+            this.surcharge_amount = surcharge_amount;
+        }
         public String getService_charge_amount() {
             return service_charge_amount;
         }
