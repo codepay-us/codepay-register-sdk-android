@@ -276,7 +276,14 @@ public class PaymentResponseParams {
          * EBT 账户余额，最小货币单位（分）字符串；仅 EBT 余额查询成功响应携带
          */
         private String ebt_balance_amount;
+        private String surcharge_amount;
+        public String getSurcharge_amount() {
+            return surcharge_amount;
+        }
 
+        public void setSurcharge_amount(String surcharge_amount) {
+            this.surcharge_amount = surcharge_amount;
+        }
         public String getEbt_balance_amount() {
             return ebt_balance_amount;
         }
